@@ -1,0 +1,16 @@
+replicaCount: 1
+
+image:
+  repository: darkxprime/node-jenkins-k8s
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: nginx
+  host: node.local
